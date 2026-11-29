@@ -1,0 +1,72 @@
+PD2156 (vivo Y76s) GhostLock exploit — NOTICE
+
+This product includes software derived from:
+
+1. NebuSec / CyberMeowfia — IonStack/CVE-2026-43499 (Apache-2.0)
+   https://github.com/NebuSec/CyberMeowfia
+   Original GhostLock futex-PI-UAF exploit/research.
+
+2. GhostLock-OPPO-PCKM00 (Apache-2.0)
+   https://github.com/yijiacloud/GhostLock-OPPO-PCKM00
+   Adapted files: src/slide.c, src/util.c, src/common.h,
+   targets/pd2156/target.h, src/kernelsnitch/ (common lineage).
+   Apache-2.0 text: LICENSES/Apache-2.0.txt
+
+3. ghostlock-pd2118c (AGPL-3.0)
+   https://github.com/stellaqwq/ghostlock-root5-pd2118c
+   KernelSnitch port. Its NOTICE is reproduced below.
+
+4. yijiacloud/ghostlock-cve-2026-43499-4.19-k40 (Apache-2.0)
+   4.19 adaptation (configfs/ashmem primitives, KernelSnitch), listed in the
+   pd2118 NOTICE below.
+
+5. Linux kernel 4.14.186 (GPL-2.0), https://www.kernel.org/
+   Constants/structure offsets/syscall behaviour only; no kernel source included.
+
+Reference-only (consulted; no source code copied):
+  KernelSU (GPL-3.0), https://github.com/tiann/KernelSU
+    — ksu 域设计参考（domain + permissive + allow-all 思路）
+  ghostlock-a17 (MIT), CVE-2026-43499-S25U (Apache-2.0),
+  ghostlock-x200-root (Apache-2.0), GhostLock write-ups (CC BY 4.0).
+
+Changes: the Apache-2.0-derived files listed above were modified for
+PD2156/MT6833/Linux 4.14.186+ (device offsets, payload layout, removed unused
+modes; added fake-PGD write agent, rootloop, SELinux domain selection).
+See the git history for details.
+
+Project license: AGPL-3.0-only (see LICENSE).
+
+--- Reproduced NOTICE from ghostlock-pd2118c ---
+
+ghostlock-pd2118c — PD2118 temporary root
+Copyright 2026 the ghostlock-pd2118c contributors
+
+This product includes software developed by the following projects:
+
+  * IonStack/CVE-2026-43499, by NebuSec / CyberMeowfia
+    https://github.com/NebuSec/CyberMeowfia   (Apache-2.0)
+    Original futex-PI-UAF exploit, from which this port is derived.
+
+  * yijiacloud/ghostlock-cve-2026-43499-4.19-k40
+    (Apache-2.0)
+    4.19 kernel adaptation (configfs/ashmem primitives, KernelSnitch)
+    that this port is based on.
+
+  * KernelSU  (GPL-3.0)  https://github.com/tiann/KernelSU
+    The manager and kernel module are NOT redistributed as source in this
+    repository; tools/ contains only patch/repack helpers written for this port.
+
+  * The Linux kernel  (GPL-2.0)  https://www.kernel.org/
+    Header-derived constants and syscall behaviour are used; no kernel source
+    is included.
+
+The Apache License 2.0 text is in LICENSE. The above projects retain their
+respective copyrights and licences; this repository only covers the original
+adaptation work described in its documentation.
+
+Data note: policy/policy_ksu.bin.gz is a modified SELinux binary policy derived from
+the target device's factory policy (PD2156_A_5.22.30; kernel type renamed to ksu and
+marked permissive). It is device-specific data, not authored by this project, and is
+not covered by the AGPL-3.0-only license of the source code; it is included only for
+reproducibility on the target device and should be used solely on devices you own or
+are authorized to test.
